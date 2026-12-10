@@ -24,6 +24,17 @@ export default function App() {
     setOutput((current) => current + letter);
   }
 
+  function handleLetterClick(event) {
+    if (!(event.target instanceof Element)) {
+      return;
+    }
+
+    const letter = event.target.closest("[data-letter]")?.getAttribute("data-letter");
+    if (letter) {
+      appendLetter(letter);
+    }
+  }
+
   function removeLastLetter() {
     setOutput((current) => current.slice(0, -1));
   }
@@ -48,13 +59,13 @@ export default function App() {
             Backspace
           </button>
         </div>
-        <div className="keys" aria-label="Alphabet keys">
+        <div className="keys" aria-label="Alphabet keys" onClick={handleLetterClick}>
           {letters.map((letter) => (
             <button
               className="key"
               key={letter}
               type="button"
-              onClick={() => appendLetter(letter)}
+              data-letter={letter}
               aria-label={letter}
             >
               {letter}
