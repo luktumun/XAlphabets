@@ -46,7 +46,7 @@ export default function App() {
         <p className="description">Click letters (or use your keyboard) to build text.</p>
 
         <div className="output" aria-live="polite" aria-label="Typed letters">
-          {output || <span className="placeholder">Your text will appear here...</span>}
+          {output || <span className="placeholder">AB</span>}
         </div>
 
         <div className="actions">
